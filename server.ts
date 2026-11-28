@@ -11,7 +11,13 @@ import { teacherRouter } from './server/routes/teacher.ts';
 import { adminRouter } from './server/routes/admin.ts';
 
 const PORT = Number(process.env.PORT || 3000);
-const isProduction = process.env.NODE_ENV === 'production';
+const distDir = path.resolve(process.cwd(), 'dist');
+const hasBuiltDist = fs.existsSync(path.join(distDir, 'index.html'));
+const isProduction =
+  process.env.NODE_ENV === 'production' ||
+  (hasBuiltDist &&
+    process.env.DISABLE_HMR !== 'true' &&
+    process.env.NODE_ENV !== 'development');
 
 async function startServer() {
   initDatabase();
@@ -24,10 +30,6 @@ async function startServer() {
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-    res.setHeader(
-      'Permissions-Policy',
-      'camera=(), microphone=(), geolocation=()'
-    );
     next();
   });
 
@@ -128,7 +130,6 @@ async function startServer() {
       }
     });
   } else {
-    const distDir = path.resolve(process.cwd(), 'dist');
 
     app.get('/sitemap.xml', (_req, res) => {
       const sitemapPath = path.join(distDir, 'sitemap.xml');

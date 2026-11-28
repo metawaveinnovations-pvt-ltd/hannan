@@ -1,0 +1,21 @@
+DirectoryIndex dist/index.html index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Allow requests already targeting dist/
+  RewriteRule ^dist/ - [L]
+
+  # Serve built dist/index.html at root when dist/ is present
+  RewriteCond %{DOCUMENT_ROOT}/dist/index.html -f
+  RewriteRule ^$ dist/index.html [L]
+
+  # Serve existing files from dist/ (assets, sitemap.xml, robots.txt, idh-logo.jpg)
+  RewriteCond %{DOCUMENT_ROOT}/dist/$1 -f
+  RewriteRule ^(.*)$ dist/$1 [L]
+
+  # Fallback SPA routes to dist/index.html
+  RewriteCond %{DOCUMENT_ROOT}/dist/index.html -f
+  RewriteRule ^ dist/index.html [L]
+</IfModule>

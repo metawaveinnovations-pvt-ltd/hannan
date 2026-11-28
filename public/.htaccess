@@ -4,11 +4,13 @@ DirectoryIndex index.html
   RewriteEngine On
   RewriteBase /
 
-  # Serve existing files and directories directly
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
+  # Explicitly serve index.html at root to avoid directory-index 403 errors
+  RewriteRule ^$ index.html [L]
+
+  # Serve existing files directly (assets, sitemap.xml, robots.txt, idh-logo.jpg)
+  RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
-  # Route SPA paths to index.html
+  # Route all SPA paths to index.html
   RewriteRule ^ index.html [L]
 </IfModule>
