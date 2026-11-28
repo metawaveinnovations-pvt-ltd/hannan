@@ -1,0 +1,8 @@
+{
+  "name": "Remix Innovative Design Hub (IDH)",
+  "description": "The Creative Designing Hub — A skill development and creative learning academy in Pakistan offering practical training in design, AI, programming, marketing, languages, and cyber security.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

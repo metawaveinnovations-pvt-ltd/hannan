@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /portal/student
+Disallow: /portal/teacher
+Disallow: /portal/admin
+
+Sitemap: https://idh.metawaveinnovations.com/sitemap.xml
